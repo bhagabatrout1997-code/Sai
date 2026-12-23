@@ -1,0 +1,743 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Dashboard — SAI AIR COMPRESSOR HRMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7c97e6bf305ab9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2A56',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#001A42',
+        'secondary': '#475E8D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDF0FF',
+        'on-secondary-container': '#162F5B',
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#DBEAFE',
+        'on-accent-container': '#1E3A8A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF9FD',
+        'on-background': '#1A1B1F',
+        'surface': '#FAF9FD',
+        'surface-dim': '#DBD9DE',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F7',
+        'surface-container': '#EFEDF2',
+        'surface-container-high': '#E9E7EC',
+        'surface-container-highest': '#E3E2E6',
+        'on-surface': '#1A1B1F',
+        'surface-variant': '#E1E2EC',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#1A1B1F',
+        'inverse-on-surface': '#F2F0F4',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] shrink-0 bg-primary text-on-primary flex flex-col min-h-screen transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <!-- Brand Header -->
+      <div class="px-gutter-lg py-5 border-b border-on-primary/15 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-accent flex items-center justify-center shrink-0">
+            <i data-lucide="wind" class="w-5 h-5 text-on-accent" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary tracking-tight" data-design-text-token="title-md">SAI AIR COMPRESSOR</span>
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">HR &amp; Payroll Suite</span>
+          </div>
+        </div>
+        <button type="button" class="lg:hidden p-1.5 rounded text-on-primary hover:bg-on-primary/10" aria-label="Close navigation" onclick="toggleSidebar(false)">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Primary Navigation" class="flex-1 px-3 py-gutter-md flex flex-col gap-1 overflow-y-auto">
+        <span class="px-3 py-1.5 font-label text-label-sm text-primary-container/80 uppercase tracking-wider" data-design-text-token="label-sm">Core Operations</span>
+        <a href="#dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg" aria-current="page">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#employees" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Employees</span>
+        </a>
+        <a href="#attendance" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Attendance</span>
+        </a>
+        <a href="#leave" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <i data-lucide="calendar-off" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Leave Requests</span>
+          </span>
+          <span id="nav-leave-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-warning text-on-warning font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+        <a href="#payroll" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="indian-rupee" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Payroll &amp; Slips</span>
+        </a>
+
+        <span class="px-3 pt-4 pb-1.5 font-label text-label-sm text-primary-container/80 uppercase tracking-wider" data-design-text-token="label-sm">Organization</span>
+        <a href="#departments" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Depts &amp; Sites</span>
+        </a>
+        <a href="#tasks" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="check-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Tasks &amp; KPIs</span>
+        </a>
+        <a href="#documents" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="folder-lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Documents</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Reports</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Settings &amp; RBAC</span>
+        </a>
+      </nav>
+
+      <!-- Active User & Role Card -->
+      <div class="p-gutter-md border-t border-on-primary/15">
+        <div class="rounded bg-on-primary/10 p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-title-md shrink-0">
+            RK
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-on-primary truncate" data-design-text-token="title-md">Rajesh Kulkarni</p>
+            <p id="sidebar-role-label" class="font-body text-body-sm text-primary-container truncate" data-design-text-token="body-sm">Super Admin</p>
+          </div>
+          <a href="../login/Login.html" class="p-1.5 rounded text-primary-container hover:bg-on-primary/10" aria-label="Sign out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant/60 px-gutter-md lg:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <button type="button" class="lg:hidden p-2 rounded bg-surface-container-low text-on-surface hover:bg-secondary-container" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Executive Dashboard</h1>
+            <p class="font-body text-body-sm text-on-surface-variant hidden sm:block text-balance" data-design-text-token="body-sm">23 Dec 2026 · Pune Plant &amp; 3 Sites</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Global Search -->
+          <div class="hidden md:flex relative items-center w-48 xl:w-64">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input type="search" placeholder="Search employee ID, name..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:bg-surface-container-lowest focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20">
+          </div>
+
+          <!-- Role Preview Switcher -->
+          <label class="hidden sm:flex items-center gap-2 shrink-0">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Role:</span>
+            <select id="role-switcher" onchange="switchRole(this.value)" class="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-label text-label-md text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20">
+              <option value="Super Admin">Super Admin</option>
+              <option value="HR Manager">HR Manager</option>
+              <option value="Employee">Employee</option>
+            </select>
+          </label>
+
+          <!-- Notification Bell -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" onclick="showToast(&#39;3 unread HR alerts: 2 document expiries &amp; 1 payroll sign-off&#39;)" class="relative shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-secondary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <!-- Primary CTA -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="showToast(&#39;Opening Monthly Payroll Wizard for Dec 2026...&#39;)" class="shrink-0 whitespace-nowrap h-10 inline-flex items-center justify-center gap-gutter-sm px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+            <i data-lucide="play" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Run Payroll</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Role Access Banner (updates dynamically) -->
+        <div id="role-banner" class="rounded-md bg-secondary-container border border-outline-variant/50 px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+            <span id="role-banner-text" class="font-body text-body-md text-on-secondary-container" data-design-text-token="body-md">
+              <strong>Super Admin View:</strong> Full access to all 94 employee records, payroll approvals, RBAC permissions, and statutory settings.
+            </span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+            Firestore: Connected
+          </span>
+        </div>
+
+        <!-- 6 Executive KPI Cards -->
+        <section aria-label="Key Workforce Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-gutter-md items-stretch">
+          <!-- KPI 1: Total Employees -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Total Employees</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container text-primary shrink-0">
+                <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">94</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">+4 joined this quarter</p>
+          </article>
+
+          <!-- KPI 2: Active Employees -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Active Employees</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-container text-on-accent-container shrink-0">
+                <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">89</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">5 inactive / separated</p>
+          </article>
+
+          <!-- KPI 3: Present Today -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Present Today</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-success-container text-on-success-container shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">78</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">87.6% · 12 Work From Site</p>
+          </article>
+
+          <!-- KPI 4: Absent Today -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Absent Today</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-error-container text-on-error-container shrink-0">
+                <i data-lucide="user-x" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p class="font-headline text-headline-lg text-error tabular-nums" data-design-text-token="headline-lg">4</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 unscheduled absences</p>
+          </article>
+
+          <!-- KPI 5: Employees on Leave -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">On Leave</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-warning-container text-on-warning-container shrink-0">
+                <i data-lucide="calendar-minus" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">7</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">4 CL · 2 SL · 1 EL</p>
+          </article>
+
+          <!-- KPI 6: Monthly Payroll Expenses -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Monthly Payroll</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container shrink-0">
+                <i data-lucide="indian-rupee" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p class="font-headline text-headline-sm text-primary tabular-nums" data-design-text-token="headline-sm">₹28,45,600</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dec 2026 est. net + statutory</p>
+          </article>
+        </section>
+
+        <!-- Analytics Row: Attendance Analytics & Employee Joining Statistics -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Attendance Analytics (7 cols) -->
+          <article class="lg:col-span-7 bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-lg shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Attendance Analytics</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Daily headcount breakdown across Plant, Warehouse &amp; Sites (Last 7 Working Days)</p>
+              </div>
+              <div class="flex items-center gap-3 font-label text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>Present</span>
+                <span class="inline-flex items-center gap-1.5 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-accent"></span>Work From Site</span>
+                <span class="inline-flex items-center gap-1.5 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-warning"></span>Leave / Absent</span>
+              </div>
+            </header>
+
+            <!-- Clean Responsive SVG Stacked Bar Chart (Recharts-style) -->
+            <div class="w-full pt-2">
+              <svg viewBox="0 0 640 220" class="w-full h-56" role="img" aria-label="7-day attendance analytics stacked bar chart">
+                <!-- Horizontal Gridlines -->
+                <line x1="40" y1="20" x2="620" y2="20" stroke="#E1E2EC" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="65" x2="620" y2="65" stroke="#E1E2EC" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="110" x2="620" y2="110" stroke="#E1E2EC" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="155" x2="620" y2="155" stroke="#E1E2EC" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="190" x2="620" y2="190" stroke="#C4C6D0"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="32" y="24" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">90</text>
+                <text x="32" y="69" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">68</text>
+                <text x="32" y="114" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">45</text>
+                <text x="32" y="159" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">22</text>
+                <text x="32" y="194" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">0</text>
+
+                <!-- Bars: Dec 16 to Dec 23 -->
+                <!-- Dec 16: 68 Present, 11 Site, 10 Leave/Abs -->
+                <g transform="translate(65,0)">
+                  <rect x="0" y="62" width="38" height="128" rx="3" fill="#0F2A56"></rect>
+                  <rect x="0" y="41" width="38" height="20" rx="2" fill="#1D4ED8"></rect>
+                  <rect x="0" y="22" width="38" height="18" rx="2" fill="#B45309"></rect>
+                  <text x="19" y="210" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">16 Dec</text>
+                </g>
+                <!-- Dec 17 -->
+                <g transform="translate(148,0)">
+                  <rect x="0" y="58" width="38" height="132" rx="3" fill="#0F2A56"></rect>
+                  <rect x="0" y="37" width="38" height="20" rx="2" fill="#1D4ED8"></rect>
+                  <rect x="0" y="22" width="38" height="14" rx="2" fill="#B45309"></rect>
+                  <text x="19" y="210" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">17 Dec</text>
+                </g>
+                <!-- Dec 18 -->
+                <g transform="translate(231,0)">
+                  <rect x="0" y="66" width="38" height="124" rx="3" fill="#0F2A56"></rect>
+                  <rect x="0" y="42" width="38" height="23" rx="2" fill="#1D4ED8"></rect>
+                  <rect x="0" y="22" width="38" height="19" rx="2" fill="#B45309"></rect>
+                  <text x="19" y="210" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">18 Dec</text>
+                </g>
+                <!-- Dec 19 -->
+                <g transform="translate(314,0)">
+                  <rect x="0" y="56" width="38" height="134" rx="3" fill="#0F2A56"></rect>
+                  <rect x="0" y="35" width="38" height="20" rx="2" fill="#1D4ED8"></rect>
+                  <rect x="0" y="22" width="38" height="12" rx="2" fill="#B45309"></rect>
+                  <text x="19" y="210" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">19 Dec</text>
+                </g>
+                <!-- Dec 20 -->
+                <g transform="translate(397,0)">
+                  <rect x="0" y="68" width="38" height="122" rx="3" fill="#0F2A56"></rect>
+                  <rect x="0" y="44" width="38" height="23" rx="2" fill="#1D4ED8"></rect>
+                  <rect x="0" y="22" width="38" height="21" rx="2" fill="#B45309"></rect>
+                  <text x="19" y="210" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">20 Dec</text>
+                </g>
+                <!-- Dec 22 -->
+                <g transform="translate(480,0)">
+                  <rect x="0" y="60" width="38" height="130" rx="3" fill="#0F2A56"></rect>
+                  <rect x="0" y="38" width="38" height="21" rx="2" fill="#1D4ED8"></rect>
+                  <rect x="0" y="22" width="38" height="15" rx="2" fill="#B45309"></rect>
+                  <text x="19" y="210" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">22 Dec</text>
+                </g>
+                <!-- Dec 23 (Today: 66 Plant + 12 Site = 78 Present, 11 Leave/Abs) -->
+                <g transform="translate(563,0)">
+                  <rect x="0" y="66" width="38" height="124" rx="3" fill="#0F2A56"></rect>
+                  <rect x="0" y="43" width="38" height="22" rx="2" fill="#1D4ED8"></rect>
+                  <rect x="0" y="22" width="38" height="20" rx="2" fill="#B45309"></rect>
+                  <text x="19" y="210" text-anchor="middle" fill="#0F2A56" font-weight="700" font-size="11" font-family="Reddit Sans, sans-serif">Today</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Employee Joining Statistics (5 cols) -->
+          <article class="lg:col-span-5 bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-lg shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Employee Joining Statistics</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">6-month hiring &amp; headcount growth trend (Jul – Dec 2026)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+11.9% YoY</span>
+            </header>
+
+            <div class="w-full">
+              <svg viewBox="0 0 420 190" class="w-full h-48" role="img" aria-label="Employee joining statistics line and area chart">
+                <defs>
+                  <linearGradient id="navyArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.01"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="36" y1="20" x2="400" y2="20" stroke="#E1E2EC" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="65" x2="400" y2="65" stroke="#E1E2EC" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="110" x2="400" y2="110" stroke="#E1E2EC" stroke-dasharray="3 3"></line>
+                <line x1="36" y1="155" x2="400" y2="155" stroke="#C4C6D0"></line>
+
+                <text x="28" y="24" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">96</text>
+                <text x="28" y="69" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">88</text>
+                <text x="28" y="114" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">80</text>
+                <text x="28" y="159" text-anchor="end" fill="#44474F" font-size="11" font-family="Spline Sans Mono, monospace">72</text>
+
+                <!-- Area + Line -->
+                <path d="M55,130 L120,118 L185,102 L250,86 L315,62 L380,34 L380,155 L55,155 Z" fill="url(#navyArea)"></path>
+                <polyline fill="none" stroke="#0F2A56" stroke-width="2.5" points="55,130 120,118 185,102 250,86 315,62 380,34"></polyline>
+
+                <!-- Data Points -->
+                <circle cx="55" cy="130" r="4" fill="#FFFFFF" stroke="#0F2A56" stroke-width="2.5"></circle>
+                <circle cx="120" cy="118" r="4" fill="#FFFFFF" stroke="#0F2A56" stroke-width="2.5"></circle>
+                <circle cx="185" cy="102" r="4" fill="#FFFFFF" stroke="#0F2A56" stroke-width="2.5"></circle>
+                <circle cx="250" cy="86" r="4" fill="#FFFFFF" stroke="#0F2A56" stroke-width="2.5"></circle>
+                <circle cx="315" cy="62" r="4" fill="#FFFFFF" stroke="#0F2A56" stroke-width="2.5"></circle>
+                <circle cx="380" cy="34" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"></circle>
+
+                <text x="55" y="176" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">Jul</text>
+                <text x="120" y="176" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">Aug</text>
+                <text x="185" y="176" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">Sep</text>
+                <text x="250" y="176" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">Oct</text>
+                <text x="315" y="176" text-anchor="middle" fill="#44474F" font-size="11" font-family="Reddit Sans, sans-serif">Nov</text>
+                <text x="380" y="176" text-anchor="middle" fill="#0F2A56" font-weight="700" font-size="11" font-family="Reddit Sans, sans-serif">Dec</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm pt-2 border-t border-outline-variant/40 text-center">
+              <div>
+                <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">12</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hired (6M)</p>
+              </div>
+              <div>
+                <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">2</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Exits (6M)</p>
+              </div>
+              <div>
+                <p class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">97.8%</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Retention</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Operational Row: Pending Leave Requests + Birthdays & Recent Activities -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Pending Leave Requests Table (7 cols) -->
+          <article class="lg:col-span-7 bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-[0_1px_3px_rgba(15,42,86,0.05)] overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-outline-variant/50 flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Pending Leave Requests</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Review and approve employee leave applications</p>
+              </div>
+              <span id="pending-leave-pill" class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 Pending</span>
+            </header>
+
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant/60">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Employee</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Type</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Dates</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="leave-requests-body" class="divide-y divide-outline-variant/40">
+                  <tr data-leave-row="1" class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Amitabh Joshi</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SAC-0118 · Field Service</p>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Casual Leave</td>
+                    <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">24–25 Dec (2d)</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" onclick="handleLeaveAction(1, &#39;Approved&#39;)" class="px-2.5 py-1 rounded bg-success text-on-success font-label text-label-sm hover:opacity-90">Approve</button>
+                        <button type="button" onclick="handleLeaveAction(1, &#39;Rejected&#39;)" class="px-2.5 py-1 rounded bg-surface-container-low text-error border border-outline-variant font-label text-label-sm hover:bg-error-container">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-leave-row="2" class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Priya Nair</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SAC-0142 · Quality Control</p>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Sick Leave</td>
+                    <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">23 Dec (1d)</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" onclick="handleLeaveAction(2, &#39;Approved&#39;)" class="px-2.5 py-1 rounded bg-success text-on-success font-label text-label-sm hover:opacity-90">Approve</button>
+                        <button type="button" onclick="handleLeaveAction(2, &#39;Rejected&#39;)" class="px-2.5 py-1 rounded bg-surface-container-low text-error border border-outline-variant font-label text-label-sm hover:bg-error-container">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-leave-row="3" class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sandeep Verma</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SAC-0087 · Chakan Warehouse</p>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Compensatory Off</td>
+                    <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">26 Dec (1d)</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" onclick="handleLeaveAction(3, &#39;Approved&#39;)" class="px-2.5 py-1 rounded bg-success text-on-success font-label text-label-sm hover:opacity-90">Approve</button>
+                        <button type="button" onclick="handleLeaveAction(3, &#39;Rejected&#39;)" class="px-2.5 py-1 rounded bg-surface-container-low text-error border border-outline-variant font-label text-label-sm hover:bg-error-container">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-leave-row="4" class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meera Deshpande</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SAC-0109 · Accounts &amp; Admin</p>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface" data-design-text-token="body-md">Earned Leave</td>
+                    <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">29–31 Dec (3d)</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" onclick="handleLeaveAction(4, &#39;Approved&#39;)" class="px-2.5 py-1 rounded bg-success text-on-success font-label text-label-sm hover:opacity-90">Approve</button>
+                        <button type="button" onclick="handleLeaveAction(4, &#39;Rejected&#39;)" class="px-2.5 py-1 rounded bg-surface-container-low text-error border border-outline-variant font-label text-label-sm hover:bg-error-container">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Right Column: Upcoming Birthdays & Recent Activities (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- Upcoming Birthdays -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-lg shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Upcoming Birthdays</h2>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container text-primary">
+                  <i data-lucide="cake" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+              </header>
+              <ul class="divide-y divide-outline-variant/40">
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm">VD</span>
+                    <div>
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vikram Deshmukh</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Compressor Assembly</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">24 Dec</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-sm">AS</span>
+                    <div>
+                      <p class="font-body text-body-md text-on-surface font-medium" data-design-text-token="body-md">Ananya Sharma</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Field Service &amp; Commissioning</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">27 Dec</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-sm">RP</span>
+                    <div>
+                      <p class="font-body text-body-md text-on-surface font-medium" data-design-text-token="body-md">Rohan Patwardhan</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pneumatic R&amp;D</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">30 Dec</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Recent Activities -->
+            <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-lg shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Recent Activities</h2>
+                <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Audit Log</span>
+              </header>
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Biometric attendance Excel validated &amp; imported (89 records)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 09:42 AM · HR Manager</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-7 h-7 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                    <i data-lucide="file-warning" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Safety &amp; Site Permit expiring in 10 days for 2 technicians</p>
+                    <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yesterday, 05:15 PM · Document Vault</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-7 h-7 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Onboarded <span class="font-mono text-mono-sm">SAC-0156</span> (Karan More — Sales Engineer)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec 2026 · Super Admin</p>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg flex items-center gap-3 font-body text-body-md">
+    <i data-lucide="info" class="w-4 h-4 text-primary-container shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchRole(role) {
+      const sidebarRole = document.getElementById('sidebar-role-label');
+      const bannerText = document.getElementById('role-banner-text');
+      sidebarRole.textContent = role;
+      if (role === 'Super Admin') {
+        bannerText.innerHTML = '<strong>Super Admin View:</strong> Full access to all 94 employee records, payroll approvals, RBAC permissions, and statutory settings.';
+      } else if (role === 'HR Manager') {
+        bannerText.innerHTML = '<strong>HR Manager View:</strong> Manage employees, attendance Excel imports, leave approvals, payroll processing, and HR reports.';
+      } else {
+        bannerText.innerHTML = '<strong>Employee Self-Service View:</strong> Personal attendance, leave applications, monthly salary slips, profile updates, and assigned tasks.';
+      }
+      showToast('Switched preview context to ' + role);
+    }
+
+    let pendingCount = 4;
+    function handleLeaveAction(rowId, status) {
+      const row = document.querySelector(`[data-leave-row="${rowId}"]`);
+      if (!row) return;
+      const actionCell = row.querySelector('td:last-child');
+      const isApproved = status === 'Approved';
+      actionCell.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${isApproved ? 'bg-success-container text-on-success-container' : 'bg-error-container text-on-error-container'} font-label text-label-sm">${status}</span>`;
+      pendingCount = Math.max(0, pendingCount - 1);
+      document.getElementById('pending-leave-pill').textContent = `${pendingCount} Pending`;
+      document.getElementById('nav-leave-count').textContent = pendingCount;
+      showToast(`Leave request ${status.toLowerCase()}.`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

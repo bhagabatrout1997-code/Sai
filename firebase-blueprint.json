@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public workspace profile without PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "HR Manager", "Employee"] },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "empCode": { "type": "string", "pattern": "^SAC-[0-9]{4}$", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "role", "department", "empCode", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document restricted to owner or admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting Super Admin privileges.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "grantedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee master directory and compensation profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "empCode": { "type": "string", "pattern": "^SAC-[0-9]{4}$", "maxLength": 16 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "site": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "designation": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "joinDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "birthday": { "type": "string", "maxLength": 20 },
+        "monthlySalary": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "empCode", "name", "department", "site", "designation", "status", "joinDate", "monthlySalary", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance log supporting all 9 statuses.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "empCode": { "type": "string", "pattern": "^SAC-[0-9]{4}$", "maxLength": 16 },
+        "empName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "site": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "status": {
+          "type": "string",
+          "enum": ["Present", "Work From Site", "Late Coming", "Early Going", "Half Day", "Paid Leave", "Absent", "Weekly Off", "Holiday"]
+        },
+        "checkIn": { "type": "string", "maxLength": 10 },
+        "checkOut": { "type": "string", "maxLength": 10 },
+        "overtimeHours": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "empCode", "empName", "department", "site", "date", "status", "checkIn", "checkOut", "overtimeHours", "createdAt", "updatedAt"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Employee leave request and approval decision.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "empCode": { "type": "string", "pattern": "^SAC-[0-9]{4}$", "maxLength": 16 },
+        "empName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "leaveType": {
+          "type": "string",
+          "enum": ["Casual Leave", "Sick Leave", "Earned Leave", "Compensatory Off", "Unpaid Leave", "Custom: Bereavement Leave"]
+        },
+        "fromDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "toDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "days": { "type": "number" },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "decidedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "empCode", "empName", "department", "leaveType", "fromDate", "toDate", "days", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Assigned task and supervisor remark for KPI tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "assigneeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "assigneeCode": { "type": "string", "pattern": "^SAC-[0-9]{4}$", "maxLength": 16 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "deadline": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "progress": { "type": "number" },
+        "remark": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Open", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "assigneeName", "assigneeCode", "department", "priority", "deadline", "progress", "remark", "status", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Organizational department and plant/warehouse site.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "site": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "headName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "headcount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "site", "headName", "headcount", "createdAt", "updatedAt"]
+    },
+    "PayrollRun": {
+      "title": "PayrollRun",
+      "description": "Monthly statutory Indian payroll run record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "employeeCount": { "type": "number" },
+        "grossTotal": { "type": "number" },
+        "deductionsTotal": { "type": "number" },
+        "netTotal": { "type": "number" },
+        "pfTotal": { "type": "number" },
+        "esiTotal": { "type": "number" },
+        "status": { "type": "string", "enum": ["Draft", "Approved", "Disbursed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "periodLabel", "employeeCount", "grossTotal", "deductionsTotal", "netTotal", "pfTotal", "esiTotal", "status", "createdAt", "updatedAt"]
+    },
+    "DocumentItem": {
+      "title": "DocumentItem",
+      "description": "Document vault entry tracking permits and compliance expiry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "empCode": { "type": "string", "pattern": "^SAC-[0-9]{4}$", "maxLength": 16 },
+        "empName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "expiryDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["Valid", "Expiring Soon", "Expired"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "empCode", "empName", "expiryDate", "status", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable HR audit log activity item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "actorRole": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": { "type": "string", "enum": ["attendance", "document", "onboarding", "leave", "payroll", "task"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "actorRole", "category", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public workspace profile." },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Owner/admin isolated PII." },
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Super Admin role markers." },
+    "/employees/{empId}": { "schema": { "$ref": "#/entities/Employee" }, "description": "Employee master records." },
+    "/attendance/{recordId}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Daily attendance records." },
+    "/leaves/{leaveId}": { "schema": { "$ref": "#/entities/LeaveRequest" }, "description": "Leave applications and decisions." },
+    "/tasks/{taskId}": { "schema": { "$ref": "#/entities/TaskItem" }, "description": "Tasks and supervisor KPI remarks." },
+    "/departments/{deptId}": { "schema": { "$ref": "#/entities/Department" }, "description": "Departments and sites." },
+    "/payrollRuns/{runId}": { "schema": { "$ref": "#/entities/PayrollRun" }, "description": "Monthly payroll run summaries." },
+    "/documents/{docId}": { "schema": { "$ref": "#/entities/DocumentItem" }, "description": "Compliance document vault entries." },
+    "/activities/{activityId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Audit activity feed entries." }
+  }
+}

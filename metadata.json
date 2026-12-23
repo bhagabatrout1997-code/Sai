@@ -1,0 +1,6 @@
+{
+  "name": "SAI AIR COMPRESSOR HRMS",
+  "description": "Enterprise HR, Attendance, Leave, Payroll, and Performance Management portal for SAI AIR COMPRESSOR Pvt. Ltd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management Portal — SAI AIR COMPRESSOR HRMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7c97e6bf305ab9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2A56',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#001A42',
+        'secondary': '#475E8D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDF0FF',
+        'on-secondary-container': '#162F5B',
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#DBEAFE',
+        'on-accent-container': '#1E3A8A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF9FD',
+        'on-background': '#1A1B1F',
+        'surface': '#FAF9FD',
+        'surface-dim': '#DBD9DE',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F7',
+        'surface-container': '#EFEDF2',
+        'surface-container-high': '#E9E7EC',
+        'surface-container-highest': '#E3E2E6',
+        'on-surface': '#1A1B1F',
+        'surface-variant': '#E1E2EC',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#1A1B1F',
+        'inverse-on-surface': '#F2F0F4',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+    <!-- Left Navigation Sidebar (Exact Shell Parity) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] shrink-0 bg-primary text-on-primary flex flex-col min-h-screen transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="px-gutter-lg py-5 border-b border-on-primary/15 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-accent flex items-center justify-center shrink-0">
+            <i data-lucide="wind" class="w-5 h-5 text-on-accent" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary tracking-tight" data-design-text-token="title-md">SAI AIR COMPRESSOR</span>
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">HR &amp; Payroll Suite</span>
+          </div>
+        </div>
+        <button type="button" class="lg:hidden p-1.5 rounded text-on-primary hover:bg-on-primary/10" aria-label="Close navigation" onclick="toggleSidebar(false)">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="flex-1 px-3 py-gutter-md flex flex-col gap-1 overflow-y-auto">
+        <span class="px-3 py-1.5 font-label text-label-sm text-primary-container/80 uppercase tracking-wider" data-design-text-token="label-sm">Core Operations</span>
+        <a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#employees" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Employees</span>
+        </a>
+        <a href="#attendance" class="flex items-center gap-3 px-3 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg" aria-current="page">
+          <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Attendance</span>
+        </a>
+        <a href="../leave-portal/LeavePortal.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <i data-lucide="calendar-off" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Leave Requests</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-warning text-on-warning font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+        </a>
+        <a href="#payroll" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="indian-rupee" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Payroll &amp; Slips</span>
+        </a>
+
+        <span class="px-3 pt-4 pb-1.5 font-label text-label-sm text-primary-container/80 uppercase tracking-wider" data-design-text-token="label-sm">Organization</span>
+        <a href="#departments" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Depts &amp; Sites</span>
+        </a>
+        <a href="#tasks" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="check-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Tasks &amp; KPIs</span>
+        </a>
+        <a href="#documents" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="folder-lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Documents</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Reports</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Settings &amp; RBAC</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-on-primary/15">
+        <div class="rounded bg-on-primary/10 p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-title-md shrink-0">
+            RK
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-on-primary truncate" data-design-text-token="title-md">Rajesh Kulkarni</p>
+            <p id="sidebar-role-label" class="font-body text-body-sm text-primary-container truncate" data-design-text-token="body-sm">HR Manager</p>
+          </div>
+          <a href="../login/Login.html" class="p-1.5 rounded text-primary-container hover:bg-on-primary/10" aria-label="Sign out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Header (Exact Shell Parity) -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant/60 px-gutter-md lg:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <button type="button" class="lg:hidden p-2 rounded bg-surface-container-low text-on-surface hover:bg-secondary-container" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Attendance Management</h1>
+            <p class="font-body text-body-sm text-on-surface-variant hidden sm:block text-balance" data-design-text-token="body-sm">23 Dec 2026 · Pune Plant &amp; 3 Sites</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden md:flex relative items-center w-48 xl:w-64">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input type="search" id="att-search" oninput="filterAttendance()" placeholder="Search employee ID, name..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:bg-surface-container-lowest focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20">
+          </div>
+
+          <label class="hidden sm:flex items-center gap-2 shrink-0">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Role:</span>
+            <select id="role-switcher" onchange="switchRole(this.value)" class="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-label text-label-md text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20">
+              <option value="HR Manager">HR Manager</option>
+              <option value="Super Admin">Super Admin</option>
+              <option value="Employee">Employee</option>
+            </select>
+          </label>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" onclick="showToast(&#39;3 unread HR alerts: 2 late arrivals &amp; 1 site log pending&#39;)" class="relative shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-secondary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="showToast(&#39;Opening Monthly Payroll Wizard for Dec 2026...&#39;)" class="shrink-0 whitespace-nowrap h-10 inline-flex items-center justify-center gap-gutter-sm px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+            <i data-lucide="play" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Run Payroll</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Screen-Specific Action Bar & View Tabs -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="inline-flex rounded bg-surface-container-low p-1 border border-outline-variant/60" role="tablist" aria-label="Attendance Views">
+            <button type="button" role="tab" aria-selected="true" data-att-tab="daily" onclick="switchAttTab(&#39;daily&#39;)" class="px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">Daily Entry &amp; Log</button>
+            <button type="button" role="tab" aria-selected="false" data-att-tab="calendar" onclick="switchAttTab(&#39;calendar&#39;)" class="px-3.5 py-1.5 rounded text-on-surface-variant hover:text-primary font-label text-label-md transition-colors duration-state-change">Monthly Calendar</button>
+            <button type="button" role="tab" aria-selected="false" data-att-tab="import" onclick="switchAttTab(&#39;import&#39;)" class="px-3.5 py-1.5 rounded text-on-surface-variant hover:text-primary font-label text-label-md transition-colors duration-state-change">Excel Import &amp; Validation</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="showToast(&#39;Downloaded Attendance_Template_Dec2026.xlsx&#39;)" class="h-10 whitespace-nowrap inline-flex items-center gap-2 px-3.5 rounded border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">
+              <i data-lucide="file-down" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Template (.xlsx)</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Exported Monthly_Attendance_Summary_Dec2026.xlsx&#39;)" class="h-10 whitespace-nowrap inline-flex items-center gap-2 px-3.5 rounded border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">
+              <i data-lucide="download" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Export Excel</span>
+            </button>
+            <button type="button" onclick="switchAttTab(&#39;import&#39;)" class="h-10 whitespace-nowrap inline-flex items-center gap-2 px-3.5 rounded bg-accent text-on-accent font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <i data-lucide="upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Import Biometric</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Summary Strip: 5 Key Attendance Metrics -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Present (Plant)</span>
+            <span class="font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">66</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">On-time biometric punch</span>
+          </article>
+          <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Work From Site</span>
+            <span class="font-headline text-headline-md text-accent tabular-nums" data-design-text-token="headline-md">12</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 active client sites</span>
+          </article>
+          <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Late Coming</span>
+            <span class="font-headline text-headline-md text-warning tabular-nums" data-design-text-token="headline-md">5</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">After 09:15 AM grace</span>
+          </article>
+          <article class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Absent / Unpaid</span>
+            <span class="font-headline text-headline-md text-error tabular-nums" data-design-text-token="headline-md">4</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 Half Day · 7 Paid Leave</span>
+          </article>
+          <article class="col-span-2 sm:col-span-1 bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-md shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Overtime (MTD)</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">142.5 hrs</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Synced to Payroll Run</span>
+          </article>
+        </section>
+
+        <!-- TAB 1: Daily Entry & Manual Correction -->
+        <section id="panel-daily" class="flex flex-col gap-gutter-md">
+          <div class="bg-surface-container-lowest rounded-md border border-outline-variant/60 shadow-[0_1px_3px_rgba(15,42,86,0.05)] overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Daily Attendance Register &amp; Manual Correction</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Supports all 9 statuses including Work From Site, Late Coming, Early Going, Weekly Off, and Holiday</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="date" value="2026-12-23" aria-label="Select date" class="rounded border border-outline-variant bg-surface-container-low px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <select id="att-status-filter" onchange="filterAttendance()" aria-label="Filter by status" class="rounded border border-outline-variant bg-surface-container-low px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <option value="all">All Statuses (9)</option>
+                  <option value="Present">Present</option>
+                  <option value="Work From Site">Work From Site</option>
+                  <option value="Late Coming">Late Coming</option>
+                  <option value="Early Going">Early Going</option>
+                  <option value="Half Day">Half Day</option>
+                  <option value="Paid Leave">Paid Leave</option>
+                  <option value="Absent">Absent</option>
+                  <option value="Weekly Off">Weekly Off</option>
+                  <option value="Holiday">Holiday</option>
+                </select>
+              </div>
+            </header>
+
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant/60">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Emp ID</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Employee &amp; Location</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Check In / Out</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Overtime</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">Correction</th>
+                  </tr>
+                </thead>
+                <tbody id="att-table-body" class="divide-y divide-outline-variant/40">
+                  <tr data-emp="Vikram Deshmukh SAC-0104" data-status="Present" class="hover:bg-surface-container-low/60">
+                    <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">SAC-0104</td>
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vikram Deshmukh</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Compressor Assembly · Pune Plant</p>
+                    </td>
+                    <td class="px-gutter-md py-3">
+                      <span class="att-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Present</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">08:56 – 18:10</td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">0.5 hrs</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <select aria-label="Correct status for Vikram Deshmukh" onchange="updateRowStatus(this)" class="rounded border border-outline-variant bg-surface-container-lowest px-2 py-1 font-label text-label-sm text-on-surface">
+                        <option selected>Present</option><option>Work From Site</option><option>Late Coming</option><option>Early Going</option><option>Half Day</option><option>Paid Leave</option><option>Absent</option><option>Weekly Off</option><option>Holiday</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr data-emp="Ananya Sharma SAC-0112" data-status="Work From Site" class="hover:bg-surface-container-low/60">
+                    <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">SAC-0112</td>
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ananya Sharma</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Field Service · Nashik Site B</p>
+                    </td>
+                    <td class="px-gutter-md py-3">
+                      <span class="att-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Work From Site</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">09:05 – 19:30</td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">1.5 hrs</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <select aria-label="Correct status for Ananya Sharma" onchange="updateRowStatus(this)" class="rounded border border-outline-variant bg-surface-container-lowest px-2 py-1 font-label text-label-sm text-on-surface">
+                        <option>Present</option><option selected>Work From Site</option><option>Late Coming</option><option>Early Going</option><option>Half Day</option><option>Paid Leave</option><option>Absent</option><option>Weekly Off</option><option>Holiday</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr data-emp="Sandeep Verma SAC-0087" data-status="Late Coming" class="hover:bg-surface-container-low/60">
+                    <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">SAC-0087</td>
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sandeep Verma</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Logistics · Chakan Warehouse</p>
+                    </td>
+                    <td class="px-gutter-md py-3">
+                      <span class="att-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Late Coming</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">09:42 – 18:05</td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.0 hrs</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <select aria-label="Correct status for Sandeep Verma" onchange="updateRowStatus(this)" class="rounded border border-outline-variant bg-surface-container-lowest px-2 py-1 font-label text-label-sm text-on-surface">
+                        <option>Present</option><option>Work From Site</option><option selected>Late Coming</option><option>Early Going</option><option>Half Day</option><option>Paid Leave</option><option>Absent</option><option>Weekly Off</option><option>Holiday</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr data-emp="Priya Nair SAC-0142" data-status="Paid Leave" class="hover:bg-surface-container-low/60">
+                    <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">SAC-0142</td>
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Priya Nair</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Quality Control · Pune Plant</p>
+                    </td>
+                    <td class="px-gutter-md py-3">
+                      <span class="att-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Paid Leave</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">-- : --</td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.0 hrs</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <select aria-label="Correct status for Priya Nair" onchange="updateRowStatus(this)" class="rounded border border-outline-variant bg-surface-container-lowest px-2 py-1 font-label text-label-sm text-on-surface">
+                        <option>Present</option><option>Work From Site</option><option>Late Coming</option><option>Early Going</option><option>Half Day</option><option selected>Paid Leave</option><option>Absent</option><option>Weekly Off</option><option>Holiday</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <tr data-emp="Karan More SAC-0156" data-status="Absent" class="hover:bg-surface-container-low/60">
+                    <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">SAC-0156</td>
+                    <td class="px-gutter-md py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Karan More</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sales Engineering · Pune HQ</p>
+                    </td>
+                    <td class="px-gutter-md py-3">
+                      <span class="att-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Absent</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">-- : --</td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.0 hrs</td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <select aria-label="Correct status for Karan More" onchange="updateRowStatus(this)" class="rounded border border-outline-variant bg-surface-container-lowest px-2 py-1 font-label text-label-sm text-on-surface">
+                        <option>Present</option><option>Work From Site</option><option>Late Coming</option><option>Early Going</option><option>Half Day</option><option>Paid Leave</option><option selected>Absent</option><option>Weekly Off</option><option>Holiday</option>
+                      </select>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Monthly Attendance Calendar -->
+        <section id="panel-calendar" hidden class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-lg shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Monthly Attendance Calendar — Dec 2026</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Employee-wise monthly summary: Vikram Deshmukh (SAC-0104) · 21 Present, 1 Site, 1 Late, 3 Weekly Off</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 font-label text-label-sm">
+              <span class="px-2 py-0.5 rounded bg-success-container text-on-success-container">P = Present</span>
+              <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container">WFS = Site</span>
+              <span class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container">LC = Late</span>
+              <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">WO = Weekly Off</span>
+              <span class="px-2 py-0.5 rounded bg-accent-container text-on-accent-container">H = Holiday</span>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-7 gap-2 text-center">
+            <div class="py-2 font-label text-label-sm text-on-surface-variant">Mon</div>
+            <div class="py-2 font-label text-label-sm text-on-surface-variant">Tue</div>
+            <div class="py-2 font-label text-label-sm text-on-surface-variant">Wed</div>
+            <div class="py-2 font-label text-label-sm text-on-surface-variant">Thu</div>
+            <div class="py-2 font-label text-label-sm text-on-surface-variant">Fri</div>
+            <div class="py-2 font-label text-label-sm text-on-surface-variant">Sat</div>
+            <div class="py-2 font-label text-label-sm text-on-surface-variant">Sun</div>
+
+            <!-- Calendar Cells (Dec 2026 starts on Tue) -->
+            <div class="p-2 rounded bg-surface-container-low/50 text-on-surface-variant/40 font-mono text-mono-sm">30</div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">01</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">02</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">03</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-secondary-container/60 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">04</span><span class="font-label text-label-sm text-on-secondary-container">WFS</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">05</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-surface-container flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">06</span><span class="font-label text-label-sm text-on-surface-variant">WO</span></div>
+
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">07</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-warning-container/60 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">08</span><span class="font-label text-label-sm text-on-warning-container">LC</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">09</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">10</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">11</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">12</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-surface-container flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">13</span><span class="font-label text-label-sm text-on-surface-variant">WO</span></div>
+
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">14</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">15</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">16</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">17</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">18</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">19</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-surface-container flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">20</span><span class="font-label text-label-sm text-on-surface-variant">WO</span></div>
+
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">21</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-success-container/40 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">22</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border-2 border-accent bg-success-container/60 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm text-primary">23</span><span class="font-label text-label-sm text-on-success-container">P</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-surface-container-low flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">24</span><span class="font-label text-label-sm text-on-surface-variant">--</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-accent-container/60 flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">25</span><span class="font-label text-label-sm text-on-accent-container">H</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-surface-container-low flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">26</span><span class="font-label text-label-sm text-on-surface-variant">--</span></div>
+            <div class="p-2 rounded border border-outline-variant/40 bg-surface-container flex flex-col items-center gap-1"><span class="font-mono text-mono-sm">27</span><span class="font-label text-label-sm text-on-surface-variant">WO</span></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Excel Import & Pre-Import Validation -->
+        <section id="panel-import" hidden class="bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-lg shadow-[0_1px_3px_rgba(15,42,86,0.05)] flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Excel Attendance Import &amp; Validation</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Validate Employee IDs, date formats, and shift punch times before writing to Firestore</p>
+            </div>
+            <button type="button" onclick="showToast(&#39;Committed 88 valid attendance rows to Firestore!&#39;)" class="h-10 px-4 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary">Commit Valid Rows (88)</button>
+          </header>
+
+          <div class="rounded-md border-2 border-dashed border-outline-variant bg-surface-container-low p-gutter-lg text-center flex flex-col items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-8 h-8 text-primary" aria-hidden="true"></i>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Loaded: Biometric_Log_23Dec2026.xlsx</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">89 rows parsed · 88 valid · 1 validation error detected</p>
+          </div>
+
+          <div class="w-full overflow-x-auto border border-outline-variant/60 rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant/60">
+                <tr>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant">Row</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant">Emp ID</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant">Status</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-on-surface-variant">Validation Result</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/40">
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm">01</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-primary">SAC-0104</td>
+                  <td class="px-4 py-2.5 font-body text-body-sm">Present (08:56 – 18:10)</td>
+                  <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Valid</span></td>
+                </tr>
+                <tr class="bg-error-container/25">
+                  <td class="px-4 py-2.5 font-mono text-mono-sm">47</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-error">SAC-9999</td>
+                  <td class="px-4 py-2.5 font-body text-body-sm">Present</td>
+                  <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Error: Employee ID not found</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden role="status" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg flex items-center gap-3 font-body text-body-md">
+    <i data-lucide="info" class="w-4 h-4 text-primary-container shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchRole(role) {
+      document.getElementById('sidebar-role-label').textContent = role;
+      showToast('Switched preview context to ' + role);
+    }
+
+    function switchAttTab(tab) {
+      ['daily', 'calendar', 'import'].forEach(t => {
+        document.getElementById('panel-' + t).hidden = (t !== tab);
+        const btn = document.querySelector(`[data-att-tab="${t}"]`);
+        btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        btn.className = t === tab
+          ? 'px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded text-on-surface-variant hover:text-primary font-label text-label-md transition-colors duration-state-change';
+      });
+    }
+
+    function filterAttendance() {
+      const q = document.getElementById('att-search').value.toLowerCase();
+      const st = document.getElementById('att-status-filter').value;
+      document.querySelectorAll('#att-table-body tr').forEach(row => {
+        const matchQ = !q || row.getAttribute('data-emp').toLowerCase().includes(q);
+        const matchSt = st === 'all' || row.getAttribute('data-status') === st;
+        row.hidden = !(matchQ && matchSt);
+      });
+    }
+
+    function updateRowStatus(selectEl) {
+      const row = selectEl.closest('tr');
+      const newStatus = selectEl.value;
+      row.setAttribute('data-status', newStatus);
+      const badge = row.querySelector('.att-badge');
+      badge.textContent = newStatus;
+      showToast('Attendance manually corrected to ' + newStatus);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — SAI AIR COMPRESSOR HRMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7c97e6bf305ab9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2A56',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#001A42',
+        'secondary': '#475E8D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDF0FF',
+        'on-secondary-container': '#162F5B',
+        'accent': '#1D4ED8',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#DBEAFE',
+        'on-accent-container': '#1E3A8A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF9FD',
+        'on-background': '#1A1B1F',
+        'surface': '#FAF9FD',
+        'surface-dim': '#DBD9DE',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F7',
+        'surface-container': '#EFEDF2',
+        'surface-container-high': '#E9E7EC',
+        'surface-container-highest': '#E3E2E6',
+        'on-surface': '#1A1B1F',
+        'surface-variant': '#E1E2EC',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#1A1B1F',
+        'inverse-on-surface': '#F2F0F4',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- Left Corporate Navy Brand Panel -->
+    <section class="lg:col-span-5 bg-primary text-on-primary p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded bg-accent flex items-center justify-center shrink-0">
+          <i data-lucide="wind" class="w-5 h-5 text-on-accent" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">SAI AIR COMPRESSOR</p>
+          <p class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Enterprise HR &amp; Payroll</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md max-w-md">
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+          Workforce &amp; Payroll Operations, Unified.
+        </h1>
+        <p class="font-body text-body-lg text-primary-container text-pretty" data-design-text-token="body-lg">
+          Role-based HR portal for Pune Plant, Chakan Warehouse, and Field Service teams. Manage biometric attendance, leave approvals, and statutory Indian payroll in one secure workspace.
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-on-primary/15">
+          <div>
+            <p class="font-headline text-headline-md text-on-primary tabular-nums" data-design-text-token="headline-md">3 Roles</p>
+            <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Super Admin, HR &amp; Employee</p>
+          </div>
+          <div>
+            <p class="font-headline text-headline-md text-on-primary tabular-nums" data-design-text-token="headline-md">16 Modules</p>
+            <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Firestore RBAC Secured</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-primary-container/80" data-design-text-token="body-sm">
+        © 2026 SAI AIR COMPRESSOR Pvt. Ltd. · Firebase Auth Protected
+      </p>
+    </section>
+
+    <!-- Right Sign-In Form Panel -->
+    <main class="lg:col-span-7 flex items-center justify-center p-gutter-lg lg:p-gutter-xl bg-surface">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-md border border-outline-variant/60 p-gutter-lg lg:p-gutter-xl shadow-[0_1px_3px_rgba(15,42,86,0.05),0_8px_24px_rgba(15,42,86,0.04)] flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sign in to HRMS</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Select your access role or enter your corporate credentials.</p>
+        </header>
+
+        <!-- Quick Role Selector -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Access Level</span>
+          <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Select access role">
+            <button type="button" data-role-btn="Super Admin" onclick="selectLoginRole(&#39;Super Admin&#39;, &#39;admin@saiaircompressor.in&#39;)" class="px-2.5 py-2 rounded border border-accent bg-secondary-container text-primary font-label text-label-sm text-center">Super Admin</button>
+            <button type="button" data-role-btn="HR Manager" onclick="selectLoginRole(&#39;HR Manager&#39;, &#39;hr@saiaircompressor.in&#39;)" class="px-2.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-sm text-center hover:bg-surface-container-low">HR Manager</button>
+            <button type="button" data-role-btn="Employee" onclick="selectLoginRole(&#39;Employee&#39;, &#39;vikram.d@saiaircompressor.in&#39;)" class="px-2.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-sm text-center hover:bg-surface-container-low">Employee</button>
+          </div>
+        </div>
+
+        <form onsubmit="handleSignIn(event)" class="flex flex-col gap-gutter-md">
+          <!-- Email Field -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Corporate Email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </span>
+              <input id="login-email" type="email" required value="admin@saiaircompressor.in" placeholder="name@saiaircompressor.in" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20">
+            </div>
+          </label>
+
+          <!-- Password Field -->
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+              <a href="#reset" onclick="event.preventDefault(); showAuthStatus(&#39;Password reset link sent to your corporate email.&#39;, false)" class="font-label text-label-sm text-accent hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+              </span>
+              <input id="login-password" type="password" required value="SaiAdmin@2026" autocomplete="current-password" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20">
+              <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant hover:text-primary">
+                <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </label>
+
+          <div id="auth-feedback" hidden role="status" class="px-3 py-2 rounded bg-success-container text-on-success-container font-body text-body-sm"></div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign In to Workspace</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-outline-variant/50 flex items-center justify-between text-on-surface-variant font-body text-body-sm">
+          <span data-design-text-token="body-sm">Need portal access? Contact HR Admin</span>
+          <a href="../executive-dashboard/ExecutiveDashboard.html" class="font-label text-label-sm text-accent hover:underline" data-design-text-token="label-sm">Open Dashboard →</a>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function selectLoginRole(role, email) {
+      document.getElementById('login-email').value = email;
+      document.querySelectorAll('[data-role-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-role-btn') === role;
+        btn.className = active
+          ? 'px-2.5 py-2 rounded border border-accent bg-secondary-container text-primary font-label text-label-sm text-center'
+          : 'px-2.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-sm text-center hover:bg-surface-container-low';
+      });
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function showAuthStatus(msg, isError) {
+      const el = document.getElementById('auth-feedback');
+      el.textContent = msg;
+      el.className = isError
+        ? 'px-3 py-2 rounded bg-error-container text-on-error-container font-body text-body-sm'
+        : 'px-3 py-2 rounded bg-success-container text-on-success-container font-body text-body-sm';
+      el.hidden = false;
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      showAuthStatus(`Authenticated as ${email} via Firebase Auth. Click "Open Dashboard" below to continue.`, false);
+    }
+  </script>
+
+
+</body></html>
