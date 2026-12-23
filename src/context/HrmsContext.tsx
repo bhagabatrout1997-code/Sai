@@ -211,8 +211,13 @@ export function HrmsProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
+    const fallbackTimer = window.setTimeout(() => {
+      if (active) setAuthReady(true);
+    }, 3000);
+
     return () => {
       active = false;
+      window.clearTimeout(fallbackTimer);
       unsubscribe();
     };
   }, []);
