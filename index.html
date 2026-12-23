@@ -24,6 +24,34 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        function showBootIssue(detail) {
+          var root = document.getElementById('root');
+          if (!root || root.childNodes.length > 0) return;
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#FAF9FD;font-family:system-ui,-apple-system,sans-serif;color:#1A1B1F">' +
+            '<div style="max-width:560px;width:100%;background:#fff;border:1px solid #C4C6D0;border-radius:12px;padding:24px">' +
+            '<h1 style="margin:0 0 8px;font-size:18px;color:#0F2A56">Unable to load SAI AIR COMPRESSOR HRMS</h1>' +
+            '<p style="margin:0 0 12px;font-size:14px;color:#44474F;line-height:1.5">' +
+            detail +
+            '</p>' +
+            '<p style="margin:0;font-size:12px;color:#747780">If hosting on GitHub Pages, set Settings → Pages → Source to <strong>GitHub Actions</strong> so the built <code>dist/</code> bundle is deployed.</p>' +
+            '</div></div>';
+        }
+        window.addEventListener('error', function (e) {
+          var target = e && e.target;
+          var isScript = target && target.tagName === 'SCRIPT';
+          if (!e.message && !isScript) return;
+          var msg = (e && (e.message || (target && target.src))) || 'Script failed to load.';
+          showBootIssue('Error: ' + String(msg).replace(/</g, '&lt;'));
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          var msg = (e && e.reason && (e.reason.message || e.reason)) || 'Startup promise rejected.';
+          showBootIssue('Error: ' + String(msg).replace(/</g, '&lt;'));
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
